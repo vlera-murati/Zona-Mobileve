@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detajet</title>
+    <link rel="shortcut icon" href="image.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="./src/output.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/preline/dist/index.js"></script>
+  </head>
+  <body>
+    <header></header>
+    <section>
+      <form
+        action="#"
+        method="post"
+        id="filter"
+        class="max-w-2xl mx-auto mt-10 bg-white p-8 rounded-lg shadow-md grid grid-cols-1 md:grid-cols-3 gap-6"
+      >
+        <div class="flex flex-col">
+          <label for="category" class="mb-2 font-medium text-gray-700"
+            >Kategoria</label
+          >
+          <select
+            name="category"
+            id="category"
+            class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          >
+            <option value="">---</option>
+            <option value="Iphone">Iphone</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Ipad">Ipad</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col">
+          <label for="color" class="mb-2 font-medium text-gray-700"
+            >Ngjyra</label
+          >
+          <select
+            name="color"
+            id="color"
+            class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          >
+            <option value="">---</option>
+            <option value="red">kuqe</option>
+            <option value="purple">vjollce</option>
+            <option value="black">zeze</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col">
+          <label for="name" class="mb-2 font-medium text-gray-700">Emri</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            class="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+        </div>
+
+        <div class="md:col-span-3 flex justify-center mt-4">
+          <button
+            type="submit"
+            class="bg-green-500 text-white px-6 py-2 rounded-md hover:bg-green-700 transition duration-300 cursor-pointer"
+          >
+            Kerko
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-6 text-lg">
+        Kemi <b id="count" class="text-green-500">0</b> Rezultat
+      </div>
+
+      <div
+        class="container mx-auto mt-[20px] grid grid-cols-1 md:grid-cols-3 xl:grid-cols-3 gap-20 p-[100px]"
+        id="list"
+      >
+        <div
+          class="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white"
+        >
+          <div class="px-4 py-2"></div>
+          <img class="object-cover mt-2" src="" alt="" />
+        </div>
+        <div
+          class="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white"
+        >
+          <div class="px-4 py-2"></div>
+          <img class="object-cover mt-2" src="" alt="" />
+        </div>
+        <div
+          class="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white"
+        >
+          <div class="px-4 py-2"></div>
+          <img class="object-cover mt-2" src="" alt="" />
+        </div>
+        <div
+          class="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white"
+        >
+          <div class="px-4 py-2"></div>
+          <img class="object-cover mt-2" src="" alt="" />
+          <p class="text-shadow-amber-300"></p>
+        </div>
+        <div
+          class="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white"
+        >
+          <div class="px-4 py-2"></div>
+          <img class="object-cover mt-2" src="" alt="" />
+        </div>
+        <div
+          class="max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white"
+        >
+          <div class="px-4 py-2">
+            <h1
+              class="text-xl font-bold text-gray-800 uppercase dark:text-black text-center"
+            ></h1>
+          </div>
+          <img class="object-cover mt-2" src="" alt="" />
+        </div>
+
+        <div class="flex items-center justify-between px-4 py-2">
+          <h1 class="text-lg font-bold text-white"></h1>
+
+          <button
+            class="px-2 py-1 text-xs font-semibold text-gray-900 uppercase transition-colors duration-300 transform bg-white rounded hover:bg-gray-200 focus:bg-gray-400 focus:outline-none"
+            id="click-btn"
+            type="submit"
+          ></button>
+        </div>
+      </div>
+    </section>
+    <script type="module">
+      import { navbar } from "./Components/navbar.js";
+      const koka = document.querySelector("header");
+      koka.innerHTML = navbar();
+      let list = document.querySelector("#list");
+      let count = document.querySelector("#count");
+      let filter = document.querySelector("#filter");
+
+      let products = [
+        {
+          id: 1,
+          name: "Iphone 12",
+          price: 1200,
+          image: "image1.jpg.png",
+          zbritje: 20,
+          nature: {
+            color: ["red"],
+            type: "Iphone",
+          },
+        },
+        {
+          id: 2,
+          name: "Iphone 13",
+          price: 1000,
+          image: "image2.jpg.png",
+
+          nature: {
+            color: ["black"],
+            type: "Iphone",
+          },
+        },
+        {
+          id: 3,
+          name: "Samsung A21",
+          price: 1300,
+          image: "image3.jpg.png",
+
+          nature: {
+            color: ["purple"],
+            type: "Samsung",
+          },
+        },
+        {
+          id: 4,
+          name: "Samsung A20",
+          price: 1400,
+          image: "image4.jpg.png",
+
+          nature: {
+            color: ["red"],
+            type: "Samsung",
+          },
+        },
+        {
+          id: 5,
+          name: "Ipad",
+          price: 500,
+          image: "image9.png",
+          nature: {
+            color: ["black"],
+            type: "Ipad",
+          },
+        },
+        {
+          id: 6,
+          name: "Samsung A20",
+          price: 800,
+          image: "image6.jpg.png",
+          nature: {
+            color: ["purple"],
+            type: "Samsung",
+          },
+        },
+      ];
+      let filterProduct = products;
+      function showProduct(filterProduct) {
+        count.innerHTML = filterProduct.length;
+        list.innerHTML = "";
+
+        filterProduct.forEach((item) => {
+          let card = document.createElement("div");
+          card.className =
+            "max-w-xs overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white";
+
+          let titleContainer = document.createElement("div");
+          titleContainer.className = "px-4 py-2";
+
+          let title = document.createElement("h1");
+          title.className =
+            "text-xl font-bold text-gray-800 uppercase dark:text-black text-center";
+          title.innerText = item.name;
+
+          titleContainer.appendChild(title);
+
+          let newImage = new Image();
+          newImage.src = item.image;
+          newImage.className = "object-cover mt-2";
+
+          let cardFooter = document.createElement("div");
+          cardFooter.className = "flex items-center justify-between px-4 py-2";
+
+          let price = document.createElement("h1");
+          price.innerText = item.price + "€";
+          price.className = "text-lg font-bold text-gray-800";
+
+          let button = document.createElement("button");
+          button.innerText = "SHTO NE SHPORTE";
+          button.className =
+            "px-2 py-1 text-xs font-semibold text-gray-900 uppercase transition-colors duration-300 transform bg-white rounded hover:bg-gray-200 focus:bg-gray-400 focus:outline-none";
+
+          cardFooter.appendChild(price);
+          cardFooter.appendChild(button);
+          card.appendChild(titleContainer);
+          card.appendChild(newImage);
+          card.appendChild(cardFooter);
+          list.appendChild(card);
+        });
+      }
+
+      list.addEventListener("click", (event) => {
+        const isLoggedIn = JSON.parse(localStorage.getItem("isLoggedIn", true));
+
+        if (isLoggedIn) {
+          if (event.target.tagName.toLowerCase() === "button") {
+            const card = event.target.closest(".max-w-xs");
+            const name = card.querySelector("h1").innerText;
+            const price = card.querySelector(".text-lg").innerText;
+            const image = card.querySelector("img").src;
+
+            let quantity = prompt("Shkruaj sasine qe deshiron:", "1");
+            quantity = parseInt(quantity);
+
+            if (!quantity || quantity <= 0) {
+              alert("Sasia duhet te jete numer pozitiv!");
+              return;
+            }
+            const newProduct = { name, price, image, quantity, zbritje };
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            const existingProduct = cart.find((p) => p.name === name);
+
+            if (existingProduct) {
+              existingProduct.quantity += quantity;
+            } else {
+              cart.push(newProduct);
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert("Produkti u shtua me sukses");
+          }
+        } else {
+          alert("Qe te porosisni produkte ju duhet te jeni te kyçur");
+        }
+      });
+
+      filter.addEventListener("submit", (event) => {
+        event.preventDefault();
+        var data_filter = event.target.elements;
+        filterProduct = products.filter((item) => {
+          if (data_filter.category.value != "") {
+            if (item.nature.type != data_filter.category.value) {
+              return false;
+            }
+          }
+          if (data_filter.name.value != "") {
+            if (item.name != data_filter.name.value) {
+              return false;
+            }
+          }
+          if (data_filter.color.value != "") {
+            if (item.nature.color != data_filter.color.value) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+        showProduct(filterProduct);
+      });
+      showProduct(filterProduct);
+    </script>
+  </body>
+</html>

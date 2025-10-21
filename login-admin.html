@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin-Login</title>
+    <link rel="stylesheet" href="./src/output.css" />
+    <link rel="shortcut icon" href="image.png" type="image/x-icon" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/preline/dist/index.js"></script>
+  </head>
+  <body>
+    <header></header>
+
+    <div
+      class="flex w-full max-w-sm overflow-hidden bg-white rounded-lg shadow-lg dark:bg-white lg:max-w-4xl container mx-auto mt-[100px]"
+    >
+      <div
+        class="hidden bg-contain bg-no-repeat lg:block lg:w-1/3"
+        style="background-image: url('Login-photos.jpeg')"
+      ></div>
+
+      <div class="w-full px-6 py-8 md:px-8 lg:w-1/2">
+        <form id="form-login">
+          <p class="mt-3 text-xl text-center text-black dark:text-black">
+            Kycuni ne llogarine tuaj
+          </p>
+
+          <div class="mt-4">
+            <label
+              class="block mb-2 text-sm font-medium text-gray-600 dark:text-black"
+              for="LoggingEmailAddress"
+              >Email Addresa</label
+            >
+            <input
+              id="LoggingEmailAddress"
+              name="email"
+              pattern=".+@gmail\.com"
+              title="Ju lutem shkruani domenin e email 'gmail'"
+              required
+              class="block w-full px-4 py-2 text-black bg-white border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-green-400"
+              type="email"
+            />
+          </div>
+
+          <div class="mt-4">
+            <label
+              class="block mb-2 text-sm font-medium text-gray-600 dark:text-black"
+              for="loggingPassword"
+              >Password</label
+            >
+            <input
+              id="loggingPassword"
+              name="password"
+              required
+              class="block w-full px-4 py-2 bg-white border rounded-lg focus:border-blue-400 focus:ring-opacity-40 focus:outline-none focus:ring focus:ring-green-400"
+              type="password"
+            />
+          </div>
+
+          <div class="mt-6">
+            <button
+              type="submit"
+              class="w-full px-6 py-3 text-sm tracking-wide text-white transition-colors duration-300 transform bg-green-500 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring focus:ring-gray-300 focus:ring-opacity-50 font-bold"
+            >
+              KYCU
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between mt-4">
+            <span class="w-1/5 border-b dark:border-green-500 md:w-1/4"></span>
+            <a
+              href="#"
+              class="text-xs text-gray-500 uppercase dark:text-black hover:underline"
+              >ose regjistrohu</a
+            >
+            <span class="w-1/5 border-b dark:border-green-500 md:w-1/4"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module">
+      import { navbar } from "./Components/navbar.js";
+      const koka = document.querySelector("header");
+      koka.innerHTML = navbar();
+
+      if (!localStorage.getItem("admin")) {
+        const admin = {
+          email: "admin@gmail.com",
+          password: "12345678",
+        };
+        localStorage.setItem("admin", JSON.stringify(admin));
+      }
+
+      const formaLogin = document.querySelector("#form-login");
+
+      formaLogin.addEventListener("submit", (event) => {
+        event.preventDefault();
+        var data = event.target.elements;
+        const email = data.email.value;
+        const password = data.password.value;
+
+        const admin = JSON.parse(localStorage.getItem("admin"));
+
+        if (email === admin.email && password === admin.password) {
+          localStorage.setItem("isLoggedIn", true);
+          alert("Ju jeni kycur si administrator!");
+          window.location.href = "http://127.0.0.1:5500/admin.html";
+        } else {
+          alert("Ky perdorues nuk ekziston");
+        }
+      });
+    </script>
+  </body>
+</html>

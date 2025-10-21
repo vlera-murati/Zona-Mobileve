@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paneli</title>
+    <link rel="shortcut icon" href="image.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="./src/output.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/preline/dist/index.js"></script>
+  </head>
+  <body>
+    <header></header>
+
+    <div class="container mx-auto">
+      <div id="div_html"></div>
+    </div>
+
+    <div class="container mx-auto mt-[30px]">
+      <button
+        class="bg-green-500 p-[10px] rounded-md w-[100px] font-bold text-white cursor-pointer"
+        id="orderButton"
+      >
+        Porosit
+      </button>
+    </div>
+
+    <div
+      class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-lg"
+      id="orderForm"
+      style="display: none"
+    >
+      <h3 class="text-2xl font-semibold text-center mb-6">
+        Plotësoni informacionin tuaj për porosinë
+      </h3>
+
+      <form id="orderDetailsForm">
+        <div class="mb-4">
+          <label for="firstName" class="block text-sm font-medium text-gray-700"
+            >Emri:</label
+          >
+          <input
+            type="text"
+            id="firstName"
+            name="firstName"
+            class="mt-1 p-2 w-full border border-gray-300 rounded-md"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="lastName" class="block text-sm font-medium text-gray-700"
+            >Mbiemri:</label
+          >
+          <input
+            type="text"
+            id="lastName"
+            name="lastName"
+            class="mt-1 p-2 w-full border border-gray-300 rounded-md"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="phone" class="block text-sm font-medium text-gray-700"
+            >Numri i telefonit:</label
+          >
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            class="mt-1 p-2 w-full border border-gray-300 rounded-md"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label
+            for="postalCode"
+            class="block text-sm font-medium text-gray-700"
+            >Kodi postar:</label
+          >
+          <input
+            type="text"
+            id="postalCode"
+            name="postalCode"
+            class="mt-1 p-2 w-full border border-gray-300 rounded-md"
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <label
+            for="deliveryTime"
+            class="block text-sm font-medium text-gray-700"
+            >Sa ditë mund të vonohet:</label
+          >
+          <input
+            type="number"
+            min="1"
+            max="7"
+            id="deliveryTime"
+            name="deliveryTime"
+            class="mt-1 p-2 w-full border border-gray-300 rounded-md"
+            required
+          />
+        </div>
+
+        <div class="mb-4 flex items-center">
+          <input
+            type="checkbox"
+            id="acceptCookies"
+            name="acceptCookies"
+            class="mr-2 h-4 w-4"
+          />
+          <label for="acceptCookies" class="text-sm text-gray-700"
+            >A jeni te sigurt?</label
+          >
+        </div>
+
+        <div class="mb-4 text-center">
+          <button
+            type="submit"
+            id="btnClick"
+            class="w-full bg-green-500 text-white py-2 px-4 rounded-md hover:bg-green-700"
+          >
+            Dërgo porosinë
+          </button>
+        </div>
+      </form>
+    </div>
+    <script type="module">
+      import { navbar } from "./Components/navbar.js";
+      const koka = document.querySelector("header");
+      koka.innerHTML = navbar();
+
+      var cart = localStorage.getItem("cart");
+      console.log(cart);
+
+      if (cart !== null && cart.length > 0) {
+        cart = JSON.parse(cart);
+        let div_html = document.querySelector("#div_html");
+        let list_html = `<table class="w-full">
+      <tr>
+        <th class="border border px-3 py-3">Produkti</th>
+        <th class="border border px-3 py-3">Sasia</th>
+        <th class="border border px-3 py-3">Cmimi</th>
+        <th class="border border px-3 py-3">Totali</th>
+      </tr>`;
+
+        for (var item of cart) {
+          let price = parseFloat(item.price);
+          let quantity = parseInt(item.quantity);
+
+          if (!isNaN(price) && !isNaN(quantity)) {
+            list_html += `<tr>
+        <td class="py-2 px-4 border">${item.name}</td>
+        <td class="py-2 px-4 border">${quantity}</td>
+        <td class="py-2 px-4 border">${parseInt(price % item.zbritja).toFixed(
+          2
+        )}</td>
+        <td class="py-2 px-4 border">${(price * quantity).toFixed(2)}</td>
+      </tr>`;
+          } else {
+            list_html += `<tr>
+        <td class="py-2 px-4 border">${item.name}</td>
+        <td class="py-2 px-4 border">${item.quantity}</td>
+        <td class="py-2 px-4 border">${item.price}</td>
+        <td class="py-2 px-4 border">Invalid data</td>
+      </tr>`;
+          }
+        }
+
+        list_html += `<tr>
+            <td class="border py-2 px-4 font-bold" colspan="3">Totali</td>
+            <td class="border py-2 px-4 font-bold">
+              ${cart
+                .reduce((s, item) => {
+                  let price = parseFloat(item.price);
+                  let quantity = parseInt(item.quantity);
+                  if (!isNaN(price) && !isNaN(quantity)) {
+                    return s + price * quantity;
+                  } else {
+                    return s;
+                  }
+                }, 0)
+                .toFixed(2)}
+            </td>
+        </tr>`;
+
+        list_html += `</table>`;
+        div_html.innerHTML = list_html;
+      } else {
+        console.log("No cart data found or cart is empty.");
+      }
+
+      let btnClick = document.querySelector("#btnClick");
+      const orderButton = document.getElementById("orderButton");
+      orderButton.addEventListener("click", () => {
+        document.getElementById("orderForm").style.display = "block";
+        document.querySelector("#div_html").style.display = "none";
+        orderButton.style.display = "none";
+      });
+      btnClick.addEventListener("click", (event) => {
+        alert("Te dhenat e juaja u ruajten me sukses");
+      });
+      var paneli = document.querySelector("#paneli");
+      paneli.addEventListener("click", (event) => {
+        localStorage.removeItem("cart");
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("klientet");
+        localStorage.removeItem("cookies");
+        localStorage.removeItem("LoggedIn");
+
+        alert("Te dhenat e juaja u fshien me sukses");
+      });
+      const isLoggedIn =
+        localStorage.getItem("isLoggedIn") == null
+          ? false
+          : JSON.parse(localStorage.getItem("isLoggedIn"));
+
+      const order =
+        localStorage.getItem("porosit") == null
+          ? []
+          : JSON.parse(localStorage.getItem("porosit"));
+      const orders = {
+        perdoruesit: isLoggedIn,
+        produktet: cart,
+      };
+      const sasiaa =
+        localStorage.getItem("sasia") == null
+          ? []
+          : JSON.parse(localStorage.getItem("sasia"));
+
+      if (sasiaa == null) {
+        let sasia = 0;
+      } else {
+        sasia = 1;
+      }
+      localStorage.setItem("porosit", JSON.stringify([...order, orders]));
+      console.log(orders);
+      localStorage.setItem("sasia", JSON.stringify(...sasiaa, cart));
+    </script>
+  </body>
+</html>
